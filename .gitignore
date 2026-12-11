@@ -1,0 +1,27 @@
+# Secrets - ye kabhi GitHub par mat bhejo (.env.example bhejo, .env nahi)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependencies, kabhi repo me nahi (npm install se wapas aati hai)
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Uploaded photos - server par banti hai, repo me nahi
+# (khali folder ke liye .gitkeep repo me jayega)
+Backend/public/*
+!Backend/public/.gitkeep
+
+# Temp aur scratch files
+*.tmp.js
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
