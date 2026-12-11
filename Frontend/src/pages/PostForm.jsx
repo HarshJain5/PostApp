@@ -214,11 +214,12 @@ export default function PostForm({ mode }) {
             id="story-author"
             type="text"
             value={author}
-            onChange={(e) => setAuthor(e.target.value)}
+            readOnly
             placeholder="Your name"
             maxLength={60}
             autoComplete="name"
           />
+          <p className="hint">Author is your account name and can&apos;t be changed.</p>
         </div>
 
         <div className="field">

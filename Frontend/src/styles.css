@@ -911,6 +911,47 @@ h3 {
   box-shadow: 0 0 0 3px var(--accent-wash);
 }
 
+.password-wrap {
+  position: relative;
+}
+
+.field .password-wrap input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--ink);
+  background: var(--wash);
+}
+
+.field input:read-only {
+  background: var(--wash);
+  color: var(--ink-soft);
+}
+
+.field input:read-only:focus {
+  border-color: var(--line-strong);
+  box-shadow: none;
+}
+
 .hint {
   margin: 7px 0 0;
   font-size: 0.82rem;

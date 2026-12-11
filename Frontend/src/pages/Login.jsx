@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
+import PasswordField from '../components/PasswordField.jsx'
 
 export default function Login() {
   const { login, notice, setNotice } = useAuth()
@@ -69,9 +70,8 @@ export default function Login() {
             </div>
             <div className="field">
               <label htmlFor="login-password">Password</label>
-              <input
+              <PasswordField
                 id="login-password"
-                type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Your password"
