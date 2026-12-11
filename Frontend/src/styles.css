@@ -381,6 +381,46 @@ h3 {
   padding: 2px 9px;
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  border-color: var(--ink);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ---------- Journal head + toolbar ---------- */
 
 .journal-head {
@@ -1167,11 +1207,55 @@ h3 {
 
   .masthead-row {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .wordmark {
+    margin-right: 0;
   }
 
   .wordmark-name {
     font-size: 1.6rem;
+  }
+
+  .wordmark-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .masthead-nav,
+  .masthead-user {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  .masthead-row.menu-open .masthead-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  .masthead-row.menu-open .masthead-user {
+    display: flex;
+    flex-wrap: wrap;
+    padding-bottom: 6px;
+  }
+
+  .masthead-row.menu-open .nav-link {
+    padding: 11px 14px;
+  }
+
+  .masthead-cta {
+    display: none;
   }
 
   .card-grid {

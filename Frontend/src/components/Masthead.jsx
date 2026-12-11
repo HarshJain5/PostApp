@@ -1,4 +1,5 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth.jsx'
 
 function todayLine() {
@@ -13,6 +14,12 @@ function todayLine() {
 export default function Masthead() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
 
   const signOut = () => {
     logout('You signed out. See you soon.')
@@ -27,11 +34,23 @@ export default function Masthead() {
           <span className="dateline-note">A journal of field notes &amp; photo stories</span>
         </div>
 
-        <div className="masthead-row">
+        <div className={`masthead-row${menuOpen ? ' menu-open' : ''}`}>
           <Link to="/" className="wordmark" aria-label="PostApp home">
             <span className="wordmark-name">PostApp</span>
             <span className="wordmark-sub">Post Journal · Vol. I</span>
           </Link>
+
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
 
           <nav className="masthead-nav" aria-label="Primary">
             {user ? (
@@ -70,7 +89,7 @@ export default function Masthead() {
                 </button>
               </>
             ) : (
-              <Link to="/register" className="btn btn-primary btn-small">
+              <Link to="/register" className="btn btn-primary btn-small masthead-cta">
                 Get started
               </Link>
             )}
